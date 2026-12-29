@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Il controller è alimentato da un relè che Home Assistant comanda già.",
+        "data": {
+          "name": "Nome",
+          "host": "Indirizzo del controller",
+          "relay": "Relè"
+        },
+        "data_description": {
+          "host": "Indirizzo IP fisso dell'SP530E.",
+          "relay": "Luce o interruttore che dà corrente al controller."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Il controller non risponde. Chiudi l'app del produttore e riprova.",
+      "invalid_host": "Inserisci un indirizzo IP della rete locale.",
+      "invalid_relay": "Scegli il relè, non una luce di questa integrazione.",
+      "unsupported_light_type": "Il controller è impostato per un tipo di striscia non supportato."
+    },
+    "abort": {
+      "already_configured": "Questo controller è già configurato."
+    }
+  },
+  "entity": {
+    "light": {
+      "strip": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Nessuno",
+              "red_blue_wave": "Onda rossa e blu"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_answer": {
+      "message": "Il relè è acceso ma il controller dei LED non risponde."
+    },
+    "not_applied": {
+      "message": "Il controller dei LED non ha applicato le impostazioni richieste."
+    },
+    "relay_not_on": {
+      "message": "Il relè del controller dei LED non si è acceso."
+    },
+    "unsupported_light_type": {
+      "message": "Il controller dei LED è impostato per un tipo di striscia non supportato."
+    }
+  }
+}

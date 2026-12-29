@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "The controller is powered through a relay that Home Assistant already controls.",
+        "data": {
+          "name": "Name",
+          "host": "Controller address",
+          "relay": "Relay"
+        },
+        "data_description": {
+          "host": "Fixed IP address of the SP530E.",
+          "relay": "Light or switch that powers the controller."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The controller does not answer. Close the vendor app and try again.",
+      "invalid_host": "Enter an IP address of the local network.",
+      "invalid_relay": "Choose the relay, not a light of this integration.",
+      "unsupported_light_type": "The controller is set for a type of strip that is not supported."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured."
+    }
+  },
+  "entity": {
+    "light": {
+      "strip": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "None",
+              "red_blue_wave": "Red and blue wave"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_answer": {
+      "message": "The relay is on but the LED controller does not answer."
+    },
+    "not_applied": {
+      "message": "The LED controller did not apply the requested settings."
+    },
+    "relay_not_on": {
+      "message": "The relay of the LED controller did not turn on."
+    },
+    "unsupported_light_type": {
+      "message": "The LED controller is set for a type of strip that is not supported."
+    }
+  }
+}

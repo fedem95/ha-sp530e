@@ -1,0 +1,13 @@
+{
+  "domain": "sp530e",
+  "name": "SP530E LED Controller",
+  "codeowners": ["@fedem95"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/fedem95/ha-sp530e",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/fedem95/ha-sp530e/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
