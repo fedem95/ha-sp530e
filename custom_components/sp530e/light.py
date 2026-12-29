@@ -42,6 +42,7 @@ from .const import (
     RELAY_TIMEOUT,
 )
 from .const import SCAN_INTERVAL as SCAN_INTERVAL
+from .effects import EFFECT_KEYS, EFFECTS
 from .protocol import (
     CMD_BRIGHTNESS,
     CMD_MODE,
@@ -50,10 +51,10 @@ from .protocol import (
     CMD_STATIC_RGB,
     LEVEL_COLOR,
     LEVEL_WHITE,
-    MODE_DYNAMIC_COLOR,
     MODE_STATIC_COLOR,
     MODE_STATIC_WHITE,
     STATIC_EFFECT,
+    WHITE_MODES,
     Command,
     ControllerState,
     SP530EClient,
@@ -64,9 +65,6 @@ from .protocol import (
 _LOGGER = logging.getLogger(__name__)
 
 PARALLEL_UPDATES = 0
-
-# Effect key -> (mode, effect number). Only effects seen on a real strip.
-EFFECTS = {"red_blue_wave": (MODE_DYNAMIC_COLOR, 0x3A)}
 
 
 async def async_setup_entry(
@@ -123,8 +121,10 @@ def build_commands(state: ControllerState, kwargs: dict[str, Any]) -> list[Comma
             channel = LEVEL_WHITE if state.is_white else LEVEL_COLOR
             commands.append((CMD_BRIGHTNESS, bytes((channel, level))))
     elif effect in EFFECTS:
-        set_mode(*EFFECTS[effect])
-        commands.append((CMD_BRIGHTNESS, bytes((LEVEL_COLOR, level))))
+        mode, number = EFFECTS[effect]
+        set_mode(mode, number)
+        channel = LEVEL_WHITE if mode in WHITE_MODES else LEVEL_COLOR
+        commands.append((CMD_BRIGHTNESS, bytes((channel, level))))
     elif ATTR_BRIGHTNESS in kwargs:
         channel = LEVEL_WHITE if state.is_white else LEVEL_COLOR
         commands.append((CMD_BRIGHTNESS, bytes((channel, level))))
@@ -287,8 +287,7 @@ class SP530ELight(LightEntity):
             return None
         if self._state.mode in (MODE_STATIC_COLOR, MODE_STATIC_WHITE):
             return EFFECT_OFF
-        current = (self._state.mode, self._state.effect)
-        return next((key for key, value in EFFECTS.items() if value == current), None)
+        return EFFECT_KEYS.get((self._state.mode, self._state.effect))
 
     async def async_update(self) -> None:
         """Pick up changes made with the vendor app."""

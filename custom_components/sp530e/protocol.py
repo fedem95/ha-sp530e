@@ -38,6 +38,7 @@ LEVEL_WHITE = 1
 MODE_STATIC_COLOR = 1
 MODE_STATIC_WHITE = 2
 MODE_DYNAMIC_COLOR = 3
+MODE_DYNAMIC_WHITE = 4
 # Static, dynamic and sound modes for white channels: they use the white level.
 WHITE_MODES = frozenset({2, 4, 6})
 STATIC_EFFECT = 1

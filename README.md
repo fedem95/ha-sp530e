@@ -15,7 +15,11 @@ Relay and controller become a single light:
 
 - Only one kind of strip is accepted: `0x8E`, "SPI RGBCCT (2)", the only one tried on a
   real controller (firmware V2.0.08).
-- One effect, the red and blue wave.
+- 156 effects: 146 in color and 10 on the white LEDs. Numbers and names come from
+  UniLED, which lists them for another controller of the same family. Only the red and
+  blue wave was checked on a real SP530E: if a name does not match, open an issue.
+- Sound reactive and custom effects are not supported, nor are speed, length and
+  direction: the controller keeps the ones it has.
 - Color temperatures are nominal: the controller knows a cold/warm mix, not kelvins.
 - The controller serves one client at a time. The integration closes the connection after
   every exchange, but an open vendor app can still get in the way.
@@ -42,5 +46,6 @@ They need `pytest-homeassistant-custom-component`.
 
 ## Credits
 
-The packet layout and the command numbers come from the work of the
-[UniLED](https://github.com/monty68/uniled) project. The code here is new.
+The packet layout, the command numbers and the effect list come from the work of the
+[UniLED](https://github.com/monty68/uniled) project (MIT License, Copyright (c) 2022
+Phil M). The code here is new.
